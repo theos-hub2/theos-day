@@ -223,6 +223,7 @@
    updateProgress(day);
     if (typeof renderHabits === 'function') renderHabits();
     renderStreaks();
+    if (typeof isDesktop === 'function' && isDesktop()) renderCalendar();
   }
 
   let taskAddOpen = false;
@@ -504,6 +505,8 @@
     document.getElementById('panel-'+name).classList.add('active');
     el.classList.add('active');
     window.scrollTo(0,0);
+    document.body.dataset.tab = name;
+    if(name==='today' && typeof isDesktop === 'function' && isDesktop())renderCalendar();
     if(name==='hobbies')renderHobbies();
     if(name==='month')renderCalendar();
     if(name==='resolutions')renderGoals('year');

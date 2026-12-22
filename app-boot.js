@@ -10,3 +10,5 @@ initSyncScreen();
 initNotifScreen();
 fetchChessRating();
 renderToday();
+startDesktop();
+startDeviceSync();

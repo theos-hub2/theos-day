@@ -1,7 +1,7 @@
 /* theo's day — service worker
    Bump CACHE_VERSION whenever you change index.html so the new version installs. */
 
-const CACHE_VERSION = 'v67';
+const CACHE_VERSION = 'v68';
 const SHELL_CACHE = `td-shell-${CACHE_VERSION}`;
 const FONT_CACHE = 'td-fonts';
 const COVER_CACHE = 'td-covers';
@@ -20,6 +20,8 @@ const SHELL_ASSETS = [
   './app-travel.js',
   './app-review.js',
   './app-sync.js',
+  './app-link.js',
+  './app-desktop.js',
   './app-boot.js',
   './manifest.webmanifest',
   './icon-180.png',

@@ -99,6 +99,12 @@
   // Debounced — a burst of checkbox taps produces one upload.
   let syncTimer = null;
   function queueSync() {
+    // linked devices merge everything first, then push the widget summary
+    if (typeof isLinked === 'function' && isLinked()) {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(syncDevices, 2500);
+      return;
+    }
     const { token, gistId } = getSyncCfg();
     if (!token || !gistId) return;
     clearTimeout(syncTimer);
@@ -234,6 +240,7 @@
     const out = {};
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
+      if (key === 'theosSyncBase') continue;   // a copy of everything else
       out[key] = localStorage.getItem(key);
     }
     return out;
@@ -301,6 +308,9 @@
   function applyBackup(data){
     localStorage.clear();
     Object.keys(data).forEach(k => localStorage.setItem(k, data[k]));
+    // a restored device has to be linked again
+    localStorage.removeItem('theosDataGistId');
+    localStorage.removeItem('theosSyncBase');
     setDataStatus('Imported — reloading…', 'ok');
     setTimeout(() => location.reload(), 700);
   }

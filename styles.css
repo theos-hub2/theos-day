@@ -3361,3 +3361,38 @@
 .rv-habit .rv-track { margin-bottom:4px; }
 .rv-habit-sub { font-size:0.85rem; color:var(--muted); margin-bottom:10px; }
 .rv-stars { color:var(--green); letter-spacing:-1px; }
+
+/* ── COMPUTER LAYOUT ── (phones never reach this width) */
+.link-nudge { display:none; }
+.link-nudge.show { display:block; width:100%; text-align:left; font-family:inherit; font-size:0.95rem; color:var(--green);
+  background:var(--off-white); border:1.5px solid var(--green); border-radius:4px; padding:10px 14px; margin-bottom:14px; cursor:pointer; }
+
+@media (min-width: 900px) {
+  body { padding:0; }
+  .page { max-width:none; flex-direction:row; box-shadow:none; }
+
+  .tabbar { order:-1; position:sticky; top:0; left:auto; right:auto; transform:none; width:190px; max-width:none; height:100vh;
+    flex:0 0 190px; flex-direction:column; justify-content:flex-start; gap:4px; padding:24px 12px; border-top:none; border-right:1.5px solid var(--border); }
+  .tabbtn { flex:none; height:44px; justify-content:flex-start; gap:12px; padding:0 14px; border-radius:4px; font-family:inherit; font-size:1.05rem; font-weight:600; }
+  .tabbtn::before { content:attr(aria-label); order:2; }
+  .tabbtn[aria-label="Today"]::before { content:'Home'; }
+  .tabbtn:hover { background:var(--off-white); color:var(--green); }
+  .tabbtn.active { background:var(--off-white); }
+  .tabbtn.active::after { top:50%; left:0; width:3px; height:22px; transform:translateY(-50%); }
+
+  .screens { min-width:0; padding:12px 40px 60px; }
+  .panel.active { max-width:760px; margin:0 auto; }
+
+  /* home: today beside the month */
+  body[data-tab="today"] .screens { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 48px; align-items:start; align-content:start; max-width:1240px; }
+  body[data-tab="today"] #panel-today, body[data-tab="today"] #panel-month { display:block; width:100%; max-width:none; margin:0; }
+  body[data-tab="today"] #panel-month { padding-top:18px; }
+  .today-aims-toggle, #aimsBody-today { display:none !important; }
+
+  /* month tab: calendar left, plans right */
+  body[data-tab="month"] #panel-month { max-width:1240px; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); column-gap:40px; align-items:start; align-content:start; padding-top:18px; }
+
+  .drawer .phone-only, #gistId, label[for="gistId"], #rawUrlBlock { display:none !important; }
+}
+
+@media (min-width: 900px) { body[data-tab="today"] #panel-today .today-aims-toggle ~ .aims-toggle { margin-top:22px; } }

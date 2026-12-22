@@ -54,6 +54,8 @@
         <div class="today-trip" id="todayTrip"></div>
       </div>
 
+      <button class="link-nudge" id="linkNudge" onclick="openSettings()">This device isn't linked yet. Link it to your phone &rsaquo;</button>
+
       <div class="progress-block">
         <div class="progress-header">
           <span class="progress-label">Daily Progress</span>
@@ -119,6 +121,7 @@
 
     <!-- MONTH -->
     <div class="panel" id="panel-month">
+      <div class="month-main">
       <div class="cal-header">
         <button class="cal-nav" onclick="changeMonth(-1)" aria-label="Previous month">&lsaquo;</button>
         <span class="cal-title" id="calMonthLabel"></span>
@@ -129,6 +132,8 @@
       <div class="trip-key" id="tripKey"></div>
 
       <div class="dayview-slot" id="monthDaySlot"></div>
+      </div>
+      <div class="month-side">
 
       <button class="aims-toggle" onclick="toggleAims('week')">
         <span class="aims-label" id="aimsLabel-week">This Week's Aims</span>
@@ -173,6 +178,7 @@
       </div>
 
       <div class="trip-slot" id="tripSlot"></div>
+      </div>
     </div>
 
     <!-- HOBBIES -->
@@ -242,8 +248,18 @@
     </div>
     <div class="drawer-body">
 
-      <div class="section-label">Sync</div>
-      <p class="sync-blurb">Pushes a snapshot to a secret GitHub gist so the widget can read it. Your token stays on this phone.</p>
+      <div class="section-label">Phone and computer</div>
+      <p class="sync-blurb">Keeps your devices in step through a second secret gist. Link your phone first. Your token is never put in the synced file.</p>
+      <div class="sync-block">
+        <div class="sync-actions">
+          <button class="btn btn-add" id="linkBtn" onclick="linkDevice()">Link this device</button>
+          <button class="sync-btn" id="unlinkBtn" onclick="unlinkDevice()" style="display:none">Unlink</button>
+        </div>
+        <div class="sync-status" id="linkStatus">Not linked</div>
+      </div>
+
+      <div class="section-label" style="margin-top:26px">Widget</div>
+      <p class="sync-blurb">Pushes a snapshot to a secret GitHub gist so the widget can read it. Your token stays on this device.</p>
       <div class="sync-block">
         <label class="sync-label" for="gistToken">GitHub token</label>
         <input type="password" id="gistToken" placeholder="ghp_…" autocomplete="off" autocapitalize="off" spellcheck="false"/>
@@ -253,7 +269,7 @@
         </div>
         <label class="sync-label" for="gistId">Gist ID</label>
         <input type="text" id="gistId" placeholder="created automatically" autocomplete="off" autocapitalize="off" spellcheck="false"/>
-        <div class="sync-actions">
+        <div class="sync-actions phone-only">
           <button class="btn btn-add" onclick="saveSyncSettings()">Save</button>
           <button class="sync-btn" onclick="createGist()">Create gist</button>
           <button class="sync-btn" onclick="syncNow()">Sync now</button>
@@ -267,6 +283,7 @@
         <button class="sync-btn" onclick="copyRawUrl()">Copy</button>
       </div>
 
+      <div class="phone-only">
       <div class="section-label" style="margin-top:26px">Notifications</div>
       <p class="sync-blurb">Times fire on the hour. {done}, {total} and {left} get filled in.</p>
       <div class="sync-block">
@@ -278,6 +295,8 @@
           <button class="sync-btn" onclick="disableNotifications()">Turn off</button>
         </div>
         <div class="sync-status" id="notifStatus">Not set up yet</div>
+      </div>
+
       </div>
 
       <div class="section-label" style="margin-top:26px">Data</div>
@@ -327,6 +346,8 @@
 <script src="./app-travel.js"></script>
 <script src="./app-review.js"></script>
 <script src="./app-sync.js"></script>
+<script src="./app-link.js"></script>
+<script src="./app-desktop.js"></script>
 <script src="./app-boot.js"></script>
 </body>
 </html>
