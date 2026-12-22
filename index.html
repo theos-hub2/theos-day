@@ -7,7 +7,7 @@
 
   <!-- ── PWA ── -->
   <link rel="manifest" href="./manifest.webmanifest"/>
-  <meta name="theme-color" content="#e8e8e4"/>
+  <meta name="theme-color" content="#262c3d"/>
   <meta name="description" content="Daily task tracker and 2026 resolutions."/>
 
   <!-- ── iOS home screen ── -->
@@ -22,10 +22,14 @@
   <link rel="apple-touch-icon" sizes="120x120" href="./icon-120.png"/>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png"/>
 
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet"/>
+  <link rel="preload" href="./figtree.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="stylesheet" href="./styles.css"/>
 </head>
 <body>
+
+<div class="wall" aria-hidden="true"></div>
+<!-- with your own photo chosen, don't flash the built-in scene first -->
+<script>try { if (localStorage.getItem('theosWallpaper')) document.querySelector('.wall').style.backgroundImage = 'none'; } catch (e) {}</script>
 
 <div class="confetti-container" id="confetti"></div>
 
@@ -67,6 +71,7 @@
         <div class="completion-msg" id="completionMsg">All done — well done</div>
       </div>
 
+      <section class="card">
       <div class="section-label">Tasks</div>
 
       <div class="add-row" id="todayAddRow">
@@ -79,14 +84,18 @@
       </div>
 
       <div class="task-list" id="taskList"></div>
+      </section>
 
+      <section class="card">
       <div class="habit-head">
         <span class="habit-title" id="habitTitle">Habits</span>
         <span class="habit-rule"></span>
         <button class="streak-edit-btn" id="habitEditBtn" onclick="toggleHabitEdit()">Edit</button>
       </div>
       <div id="habitBody"></div>
+      </section>
 
+      <section class="card fold today-aims">
       <button class="aims-toggle today-aims-toggle" onclick="toggleAims('today')">
         <span class="aims-label">Aims</span>
         <span class="aims-meta" id="aimsMeta-today"></span>
@@ -95,7 +104,9 @@
       <div class="aims-body" id="aimsBody-today">
         <div id="todayAimsList"></div>
       </div>
+      </section>
 
+      <section class="card fold">
       <button class="aims-toggle" onclick="toggleAims('banners')">
         <span class="aims-label">Banners</span>
         <span class="aims-meta"></span>
@@ -116,12 +127,13 @@
           </div>
         </div>
       </div>
+      </section>
 
     </div>
 
     <!-- MONTH -->
     <div class="panel" id="panel-month">
-      <div class="month-main">
+      <div class="month-main card">
       <div class="cal-header">
         <button class="cal-nav" onclick="changeMonth(-1)" aria-label="Previous month">&lsaquo;</button>
         <span class="cal-title" id="calMonthLabel"></span>
@@ -135,6 +147,7 @@
       </div>
       <div class="month-side">
 
+      <section class="card fold">
       <button class="aims-toggle" onclick="toggleAims('week')">
         <span class="aims-label" id="aimsLabel-week">This Week's Aims</span>
         <span class="aims-meta" id="aimsMeta-week"></span>
@@ -156,6 +169,9 @@
         </div>
       </div>
 
+      </section>
+
+      <section class="card fold">
       <button class="aims-toggle" onclick="toggleAims('month')">
         <span class="aims-label" id="monthAimsLabel">This Month's Aims</span>
         <span class="aims-meta" id="aimsMeta-month"></span>
@@ -177,6 +193,8 @@
         </div>
       </div>
 
+      </section>
+
       <div class="trip-slot" id="tripSlot"></div>
       </div>
     </div>
@@ -184,7 +202,7 @@
     <!-- HOBBIES -->
     <div class="panel" id="panel-hobbies">
       <div id="hobbyHeader"></div>
-      <div id="hobbyBody"></div>
+      <div class="card" id="hobbyBody"></div>
     </div>
 
     <!-- SHARED DAY VIEW — moved into whichever slot is active -->
@@ -207,7 +225,7 @@
     <!-- GYM -->
     <div class="panel" id="panel-gym">
       <div class="screen-title">Gym</div>
-      <div id="gymBody"></div>
+      <div class="card" id="gymBody"></div>
     </div>
 
     <!-- RESOLUTIONS -->
@@ -218,6 +236,7 @@
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.7 7.7 0 0 0 0-3l1.8-1.4-1.9-3.2-2.1.8a7.6 7.6 0 0 0-2.6-1.5L14.2 3h-4.4l-.4 2.2a7.6 7.6 0 0 0-2.6 1.5l-2.1-.8-1.9 3.2 1.8 1.4a7.7 7.7 0 0 0 0 3l-1.8 1.4 1.9 3.2 2.1-.8a7.6 7.6 0 0 0 2.6 1.5l.4 2.2h4.4l.4-2.2a7.6 7.6 0 0 0 2.6-1.5l2.1.8 1.9-3.2z"/></svg>
         </button>
       </div>
+      <section class="card">
       <div class="section-label">2026</div>
 
       <div class="top-progress" id="topProgress-year"></div>
@@ -235,6 +254,7 @@
           <button class="btn btn-add" onclick="addGoal('year')">Add</button>
         </div>
       </div>
+      </section>
     </div>
 
   </div><!-- end screens -->
@@ -248,7 +268,15 @@
     </div>
     <div class="drawer-body">
 
-      <div class="section-label">Phone and computer</div>
+      <div class="section-label">Background</div>
+      <p class="sync-blurb">Photos stay on this device. Add them separately on your phone and computer.</p>
+      <div class="sync-block">
+        <div class="wall-grid" id="wallGrid"></div>
+        <input type="file" id="wallFile" accept="image/*" multiple style="display:none" onchange="addWalls(event)"/>
+        <div class="sync-status" id="wallStatus"></div>
+      </div>
+
+      <div class="section-label" style="margin-top:26px">Phone and computer</div>
       <p class="sync-blurb">Keeps your devices in step through a second secret gist. Link your phone first. Your token is never put in the synced file.</p>
       <div class="sync-block">
         <div class="sync-actions">
@@ -346,6 +374,7 @@
 <script src="./app-travel.js"></script>
 <script src="./app-review.js"></script>
 <script src="./app-sync.js"></script>
+<script src="./app-wall.js"></script>
 <script src="./app-link.js"></script>
 <script src="./app-desktop.js"></script>
 <script src="./app-boot.js"></script>

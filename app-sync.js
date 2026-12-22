@@ -184,6 +184,7 @@
     document.getElementById('settingsDrawer').classList.add('open');
     document.getElementById('drawerScrim').classList.add('open');
     document.getElementById('settingsDrawer').setAttribute('aria-hidden', 'false');
+    renderWalls();
     renderNotifs();
     initSyncScreen();
     initNotifScreen();

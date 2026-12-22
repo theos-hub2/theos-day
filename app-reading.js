@@ -780,15 +780,15 @@
               ${lineChart({
                 labels: MON.map((m, i) => `${year}-${String(i+1).padStart(2,'0')}-01`),
                 series: [
-                  { name:'Books', color:'#1a4d2e', values: perMonth },
-                  { name:'Pages', color:'#b07d3a', values: pagesMonth, axis:'right' }
+                  { name:'Books', color:'#86d9a9', values: perMonth },
+                  { name:'Pages', color:'#f2c66d', values: pagesMonth, axis:'right' }
                 ],
                 yLabel:'books', y2Label:'pages', monthLabels:true
               })}
             </div>
             <div class="chart-legend">
-              <span class="legend-item"><i style="background:#1a4d2e"></i>Books</span>
-              <span class="legend-item"><i style="background:#b07d3a"></i>Pages</span>
+              <span class="legend-item"><i style="background:#86d9a9"></i>Books</span>
+              <span class="legend-item"><i style="background:#f2c66d"></i>Pages</span>
             </div>`;
     }
 

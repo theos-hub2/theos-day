@@ -8,7 +8,7 @@ const LINK_EVERY_MS = 45000;
 
 // never shared: the token, per-device settings, open/closed states
 function isShared(k){
-  return k.startsWith('theos') && !/^theos(Gist|Sync|DataGist|Notif|AimsOpen|Hobby|SketchesBackup|CookProgress)/.test(k);
+  return k.startsWith('theos') && !/^theos(Gist|Sync|DataGist|Notif|AimsOpen|Hobby|SketchesBackup|CookProgress|Wallpaper)/.test(k);
 }
 
 function readShared(){

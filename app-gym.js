@@ -1720,7 +1720,7 @@
         const pc = s.pointColors ? s.pointColors[i] : null;
         const fill = pc || s.color;
         const big = pc ? 4.5 : 3.5;
-        svg += `<circle cx="${x(i).toFixed(1)}" cy="${yy(v).toFixed(1)}" r="${sel ? 6 : big}" fill="${fill}"${(sel || pc) ? ` stroke="#fafaf8" stroke-width="${sel ? 2 : 1.2}"` : ''}/>`;
+        svg += `<circle cx="${x(i).toFixed(1)}" cy="${yy(v).toFixed(1)}" r="${sel ? 6 : big}" fill="${fill}"${(sel || pc) ? ` stroke="#2b2833" stroke-width="${sel ? 2 : 1.2}"` : ''}/>`;
       });
     });
 
@@ -1852,7 +1852,7 @@
       const p = [...s.points].sort((a, b) => a.date.localeCompare(b.date));
       if (p.length > 1) svg += `<path d="${p.map((q, i) => (i ? 'L' : 'M') + x(q.date).toFixed(1) + ' ' + y(q.v).toFixed(1)).join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
       p.forEach(q => {
-        svg += `<circle cx="${x(q.date).toFixed(1)}" cy="${y(q.v).toFixed(1)}" r="${q.color ? 4.5 : 3.5}" fill="${q.color || s.color}"${q.color ? ' stroke="#fafaf8" stroke-width="1.2"' : ''}/>`;
+        svg += `<circle cx="${x(q.date).toFixed(1)}" cy="${y(q.v).toFixed(1)}" r="${q.color ? 4.5 : 3.5}" fill="${q.color || s.color}"${q.color ? ' stroke="#2b2833" stroke-width="1.2"' : ''}/>`;
       });
     });
 
@@ -1905,7 +1905,7 @@
         cursor.appendChild(line);
         best.ys.forEach(p => {
           const dot = document.createElementNS(NS, 'circle');
-          [['cx', best.x], ['cy', p.y], ['r', 6.5], ['fill', p.color], ['stroke', '#fafaf8'], ['stroke-width', 2.5]]
+          [['cx', best.x], ['cy', p.y], ['r', 6.5], ['fill', p.color], ['stroke', '#2b2833'], ['stroke-width', 2.5]]
             .forEach(([k, v]) => dot.setAttribute(k, v));
           cursor.appendChild(dot);
         });
@@ -2025,7 +2025,7 @@
     const dates = Object.keys(w).sort().filter(inRange);
     const filter = gymState.weightFilter || 'all';
 
-    const COLORS = { morning: '#1a4d2e', afternoon: '#e0a800', evening: '#52b788' };
+    const COLORS = { morning: '#86d9a9', afternoon: '#f2c66d', evening: '#a5c8f5' };
     const shown = filter === 'all' ? WEIGH_SLOTS : [filter];
     const series = shown.map(s => ({
       name: s, color: COLORS[s],
@@ -2206,7 +2206,7 @@
       steps: mode === 'time' ? SEC_STEPS : KG_STEPS,
       fmt: mode === 'time' ? fmtDur : fmtNum,
       star: best ? { date: best.date, v: best.v } : null,
-      series: [{ color: '#1a4d2e', points: hist.map(p => ({
+      series: [{ color: '#86d9a9', points: hist.map(p => ({
         date: p.date, v: mode === 'time' ? p.longest : p.top,
         color: anyRated ? FORM_COLORS[(mode === 'time' ? p.longestForm : p.topForm) || ''] : null })) }],
       tip: d => {
@@ -2220,7 +2220,7 @@
       title: `${volLabel} (${unit})`,
       steps: mode === 'time' ? SEC_STEPS : KG_STEPS,
       fmt: mode === 'time' ? fmtDur : fmtNum,
-      series: [{ color: '#52b788', points: hist.map(p => ({ date: p.date, v: mode === 'time' ? p.totalTime : p.volume })) }],
+      series: [{ color: '#a5c8f5', points: hist.map(p => ({ date: p.date, v: mode === 'time' ? p.totalTime : p.volume })) }],
       tip: d => {
         const p = byDate[d];
         return `<div class="tip-date">${tipDate(d)}</div>
@@ -2272,7 +2272,7 @@
   // line read as going backwards. Showing the rating next to each number keeps
   // that honest, and "Good form only" gives the line you'd actually stand behind.
 
-  const FORM_COLORS = { good: '#52b788', ok: '#e0a800', poor: '#c0392b', '': '#c8c8c2' };
+  const FORM_COLORS = { good: '#86d9a9', ok: '#f2c66d', poor: '#f08a7a', '': '#8d8a92' };
   const FORM_RANK   = { good: 0, ok: 1, poor: 2, '': 3 };
 
   // which ratings the history charts include; 'none' is unrated sets
@@ -2348,10 +2348,10 @@
       pts.length > 1 ? P + k * (W - 2 * P) / (pts.length - 1) : W / 2,
       hi === lo ? H / 2 : H - P - ((vals[k] - lo) / span) * (H - 2 * P)
     ]);
-    const path = xy.length > 1 ? `<path d="${xy.map(([x, y], k) => (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)).join(' ')}" fill="none" stroke="#b8b8b2" stroke-width="1.5" stroke-linejoin="round"/>` : '';
+    const path = xy.length > 1 ? `<path d="${xy.map(([x, y], k) => (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)).join(' ')}" fill="none" stroke="#77747e" stroke-width="1.5" stroke-linejoin="round"/>` : '';
     const dots = xy.map(([x, y], k) => {
       const f = (i.mode === 'time' ? pts[k].longestForm : pts[k].topForm);
-      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${k === xy.length - 1 ? 3 : 2}" fill="${f ? FORM_COLORS[f] : '#9a9a94'}"/>`;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${k === xy.length - 1 ? 3 : 2}" fill="${f ? FORM_COLORS[f] : '#a5a2aa'}"/>`;
     }).join('');
     return `<svg class="hist-trend" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${path}${dots}</svg>`;
   }

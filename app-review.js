@@ -470,7 +470,7 @@ function openReview(k){
   R.days.forEach(d => {
     if (!d.total){ heat += `<div class="rv-c rv-none"><span class="rv-dnum">${d.d}</span></div>`; return; }
     const f = d.done / d.total, a = 0.08 + f * 0.92, light = a <= 0.5;
-    heat += `<div class="rv-c${d.d === bigD ? ' rv-big' : ''}" style="background:rgba(26,77,46,${a.toFixed(2)});color:${light ? '#1a4d2e' : '#fafaf8'}">
+    heat += `<div class="rv-c${d.d === bigD ? ' rv-big' : ''}" style="background:rgba(134,217,169,${a.toFixed(2)});color:${light ? '#f6f3ee' : '#0f2318'}">
                <span class="rv-dnum">${d.d}${d.asterisk ? ' ✱' : ''}</span><span class="rv-dpct">${rvPct(f)}%</span></div>`;
   });
 

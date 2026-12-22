@@ -29,7 +29,7 @@
   const todayKey=getTodayKey();
 
   const now=new Date();
-  document.getElementById('dateFull').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
+  document.getElementById('dateFull').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
 
   function closeQuote() {
     document.getElementById('quoteOverlay').style.display = 'none';
@@ -44,21 +44,11 @@
 
   // Function to get color based on percentage
   function getProgressColor(pct) {
-    if (pct < 50) {
-      // Red to Yellow (0-50%)
-      const ratio = pct / 50;
-      const r = 220;
-      const g = Math.round(50 + (200 * ratio)); // 50 to 250
-      const b = 50;
-      return `rgb(${r}, ${g}, ${b})`;
-    } else {
-      // Yellow to Green (50-100%)
-      const ratio = (pct - 50) / 50;
-      const r = Math.round(220 - (194 * ratio)); // 220 to 26
-      const g = Math.round(250 - (173 * ratio)); // 250 to 77
-      const b = Math.round(50 - (4 * ratio)); // 50 to 46
-      return `rgb(${r}, ${g}, ${b})`;
-    }
+    // coral, through amber, to green
+    const stops = [[240,138,122],[242,198,109],[134,217,169]];
+    const p = Math.max(0, Math.min(100, pct)) / 50, i = p < 1 ? 0 : 1, f = p - i;
+    const [r, g, b] = stops[i].map((c, k) => Math.round(c + (stops[i + 1][k] - c) * f));
+    return `rgb(${r}, ${g}, ${b})`;
   }
 
   function makeEditable(textEl, detailEl, taskIndex, dayKey) {
@@ -615,7 +605,7 @@ el.innerHTML = content;
     document.getElementById('dayView').style.display='block';
     const[y,m,d]=key.split('-');
     const dateObj=new Date(parseInt(y),parseInt(m)-1,parseInt(d));
-    document.getElementById('dayViewTitle').textContent=dateObj.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
+    document.getElementById('dayViewTitle').textContent=dateObj.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
     document.getElementById('calAddRow').style.display=key<todayKey?'none':'flex';
     const dayData=getDay(key);
     const list=document.getElementById('calTaskList');
@@ -1169,7 +1159,7 @@ el.innerHTML = content;
 
   function launchConfetti(){
     const c=document.getElementById('confetti');
-    const colors=['#1a4d2e','#2d6a4f','#52b788','#95d5b2','#40916c','#1b4332','#081c15'];
+    const colors=['#86d9a9','#c4f0d6','#f2c66d','#f4a594','#a5c8f5','#ffffff'];
     
     for(let i=0;i<200;i++){
       const el=document.createElement('div');
@@ -1216,8 +1206,8 @@ el.innerHTML = content;
           <span class="chess-rating-label">Elo</span>
         </div>
         <div class="chess-record">
-          <span style="color: var(--green);">${wins}W</span>
-          <span style="color: #c0392b;">${losses}L</span>
+          <span style="color: var(--good);">${wins}W</span>
+          <span style="color: #f08a7a;">${losses}L</span>
           <span style="color: var(--muted);">${draws}D</span>
         </div>`;
       

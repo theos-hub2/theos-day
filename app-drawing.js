@@ -285,15 +285,15 @@ function renderDrawSummary(body){
             ${lineChart({
               labels: keys,
               series: [
-                { name:'Minutes', color:'#1a4d2e', values: keys.map(k => weeks[k].mins) },
-                { name:'Sketches', color:'#b07d3a', values: keys.map(k => weeks[k].sketches), axis:'right' }
+                { name:'Minutes', color:'#86d9a9', values: keys.map(k => weeks[k].mins) },
+                { name:'Sketches', color:'#f2c66d', values: keys.map(k => weeks[k].sketches), axis:'right' }
               ],
               yLabel:'mins', y2Label:'sketches'
             })}
           </div>
           <div class="chart-legend">
-            <span class="legend-item"><i style="background:#1a4d2e"></i>Minutes</span>
-            <span class="legend-item"><i style="background:#b07d3a"></i>Sketches</span>
+            <span class="legend-item"><i style="background:#86d9a9"></i>Minutes</span>
+            <span class="legend-item"><i style="background:#f2c66d"></i>Sketches</span>
           </div>`;
   }
 
